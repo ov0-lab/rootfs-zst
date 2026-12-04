@@ -1,0 +1,147 @@
+{
+  "updatedAt": "2026-12-04T16:08:34+00:00",
+  "releaseTag": "rootfs-latest",
+  "releaseUrl": "https://github.com/ov0-lab/rootfs-zst/releases/tag/rootfs-latest",
+  "images": [
+    {
+      "distro": "alpine",
+      "branch": "3.22",
+      "version": "3.22.8",
+      "arch": "arm64",
+      "assetName": "alpine-3.22.8-arm64.tar.zst",
+      "sizeBytes": 3493027,
+      "sha256": "a8d29e808d26a052d43cdeb878dc7de94eaf5dd509cd13e9740b207122e108a5",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/alpine-3.22.8-arm64.tar.zst"
+    },
+    {
+      "distro": "alpine",
+      "branch": "3.22",
+      "version": "3.22.8",
+      "arch": "x86_64",
+      "assetName": "alpine-3.22.8-x86_64.tar.zst",
+      "sizeBytes": 3137212,
+      "sha256": "dbc3cf618c78312a0fad0f6fdacc498a1b99ce8610ae127334e9acb4ef9e4fbe",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/alpine-3.22.8-x86_64.tar.zst"
+    },
+    {
+      "distro": "alpine",
+      "branch": "3.24",
+      "version": "3.24.4",
+      "arch": "arm64",
+      "assetName": "alpine-3.24.4-arm64.tar.zst",
+      "sizeBytes": 3545755,
+      "sha256": "8acc8398eae9174ffda43315144a6665e4968e0b9c218077c83f29016be3855d",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/alpine-3.24.4-arm64.tar.zst"
+    },
+    {
+      "distro": "alpine",
+      "branch": "3.24",
+      "version": "3.24.4",
+      "arch": "x86_64",
+      "assetName": "alpine-3.24.4-x86_64.tar.zst",
+      "sizeBytes": 3187880,
+      "sha256": "ce7b9b39d7fe326bf66dab0fca0d286825d189d5d917c2cddb5482403041359a",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/alpine-3.24.4-x86_64.tar.zst"
+    },
+    {
+      "distro": "debian",
+      "branch": "12",
+      "version": "12.15",
+      "arch": "arm64",
+      "assetName": "debian-12.15-arm64.tar.zst",
+      "sizeBytes": 30931879,
+      "sha256": "8b932e9c74f08d0a5ee29184a3a4e613b903090260982f235b5a56ad50d95e85",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/debian-12.15-arm64.tar.zst"
+    },
+    {
+      "distro": "debian",
+      "branch": "12",
+      "version": "12.15",
+      "arch": "x86_64",
+      "assetName": "debian-12.15-x86_64.tar.zst",
+      "sizeBytes": 31763357,
+      "sha256": "3e7beab70747a136a9ac5ab682e910e18283496dbc90b03347cc423c293d4145",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/debian-12.15-x86_64.tar.zst"
+    },
+    {
+      "distro": "debian",
+      "branch": "13",
+      "version": "13.8",
+      "arch": "arm64",
+      "assetName": "debian-13.8-arm64.tar.zst",
+      "sizeBytes": 32130018,
+      "sha256": "5da5d2887e70cb309c5ebbb8f483d33676ff92f591d02575c8b87f4db00ce875",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/debian-13.8-arm64.tar.zst"
+    },
+    {
+      "distro": "debian",
+      "branch": "13",
+      "version": "13.8",
+      "arch": "x86_64",
+      "assetName": "debian-13.8-x86_64.tar.zst",
+      "sizeBytes": 32497550,
+      "sha256": "f491b5ded1cc05963542a6f7c02cb0715cec78f3b39c7f514217422ed452103d",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/debian-13.8-x86_64.tar.zst"
+    },
+    {
+      "distro": "ubuntu",
+      "branch": "22.04",
+      "version": "22.04.5",
+      "arch": "arm64",
+      "assetName": "ubuntu-22.04.5-arm64.tar.zst",
+      "sizeBytes": 20028679,
+      "sha256": "e330dae69601273c03d7b515e5c9e3ad0906baaba56fcd49423693435205df28",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/ubuntu-22.04.5-arm64.tar.zst"
+    },
+    {
+      "distro": "ubuntu",
+      "branch": "22.04",
+      "version": "22.04.5",
+      "arch": "x86_64",
+      "assetName": "ubuntu-22.04.5-x86_64.tar.zst",
+      "sizeBytes": 21263646,
+      "sha256": "836fdfa312f57a57d79de842fc0521840a210a3ee0c18129e367d0ee7d070471",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/ubuntu-22.04.5-x86_64.tar.zst"
+    },
+    {
+      "distro": "ubuntu",
+      "branch": "24.04",
+      "version": "24.04.5",
+      "arch": "arm64",
+      "assetName": "ubuntu-24.04.5-arm64.tar.zst",
+      "sizeBytes": 20414357,
+      "sha256": "7eed5fa2a5172e5a608895fbc6b81977e6dba844f190f80b86b53fe1ba632fd8",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/ubuntu-24.04.5-arm64.tar.zst"
+    },
+    {
+      "distro": "ubuntu",
+      "branch": "24.04",
+      "version": "24.04.5",
+      "arch": "x86_64",
+      "assetName": "ubuntu-24.04.5-x86_64.tar.zst",
+      "sizeBytes": 21571625,
+      "sha256": "20de680aeb0f8e789cd088cb1d06ab05b753530a008bbe25d29192d7fac56a67",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/ubuntu-24.04.5-x86_64.tar.zst"
+    },
+    {
+      "distro": "ubuntu",
+      "branch": "26.04",
+      "version": "26.04.1",
+      "arch": "arm64",
+      "assetName": "ubuntu-26.04.1-arm64.tar.zst",
+      "sizeBytes": 24280490,
+      "sha256": "012c2d3b40267986ba4b93b3ade6c91fa5eae6134bcbcba460e96b0d253ce0ab",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/ubuntu-26.04.1-arm64.tar.zst"
+    },
+    {
+      "distro": "ubuntu",
+      "branch": "26.04",
+      "version": "26.04.1",
+      "arch": "x86_64",
+      "assetName": "ubuntu-26.04.1-x86_64.tar.zst",
+      "sizeBytes": 25071324,
+      "sha256": "d335331fb64daff507a84d0bf936321c38bf719602ac9f6807f8401ac8999ce2",
+      "downloadUrl": "https://github.com/ov0-lab/rootfs-zst/releases/download/rootfs-latest/ubuntu-26.04.1-x86_64.tar.zst"
+    }
+  ]
+}
