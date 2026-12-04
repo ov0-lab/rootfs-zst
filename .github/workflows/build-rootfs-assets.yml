@@ -1,0 +1,106 @@
+name: Build Rootfs Assets
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rootfs-assets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 确保 zstd 可用
+        run: command -v zstd || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 从 data 分支拿上次构建记录（没有就用仓库里的初始空文件）
+      - name: 准备上次构建记录
+        run: |
+          mkdir -p data
+          if git fetch origin data --depth=1 2>/dev/null \
+             && git show origin/data:data/assets-rootfs.json > data/assets-rootfs.json 2>/dev/null; then
+            echo "使用 data 分支的上次记录"
+          else
+            echo "无上次记录，将全量构建推荐清单"
+            rm -f data/assets-rootfs.json
+          fi
+
+      - name: 构建变更的 rootfs 资产
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/build-rootfs-assets.py
+
+      - name: 检查是否有新资产
+        id: assets
+        run: |
+          if [ -d out ] && [ -n "$(ls -A out/*.tar.zst 2>/dev/null)" ]; then
+            echo "has_assets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_assets=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 确保 Release 存在
+        if: steps.assets.outputs.has_assets == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view rootfs-latest >/dev/null 2>&1; then
+            gh release create rootfs-latest \
+              --title "Rootfs Assets (latest)" \
+              --notes "各发行版推荐稳定分支的 rootfs（arm64 / x86_64），zstd 压缩。" \
+              --latest=false
+          fi
+
+      - name: 上传资产（覆盖同名）
+        if: steps.assets.outputs.has_assets == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload rootfs-latest out/*.tar.zst --clobber
+
+      - name: Publish 清单到 data 分支
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f data/assets-rootfs.json ] || { echo "无清单，跳过"; exit 0; }
+          cp data/assets-rootfs.json "$RUNNER_TEMP/assets-rootfs.json"
+
+          set +e
+          git ls-remote --exit-code --heads origin data >/dev/null 2>&1
+          code=$?
+          set -e
+          case "$code" in
+            0) base_tree="origin/data" ;;
+            2) base_tree="" ;;
+            *) echo "无法确认 data 分支状态（$code），中止"; exit 1 ;;
+          esac
+
+          if [ -n "$base_tree" ]; then
+            git fetch origin data
+            if git show origin/data:data/assets-rootfs.json > "$RUNNER_TEMP/old.json" 2>/dev/null \
+               && cmp -s "$RUNNER_TEMP/old.json" data/assets-rootfs.json; then
+              echo "清单无变化，跳过提交"; exit 0
+            fi
+          fi
+
+          snap="data-snapshot-$$-$RANDOM"
+          git checkout --orphan "$snap"
+          if [ -n "$base_tree" ]; then git read-tree "$base_tree"; else git read-tree --empty; fi
+          mkdir -p data
+          cp "$RUNNER_TEMP/assets-rootfs.json" data/assets-rootfs.json
+          git add -f data/assets-rootfs.json
+          git commit -q -m "chore(data): 更新 rootfs 资产清单"
+          git push -f origin HEAD:data

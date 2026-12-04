@@ -1,0 +1,75 @@
+{
+    "releaseTag": "rootfs-latest",
+    "sources": {
+        "alpine": "https://dl-cdn.alpinelinux.org",
+        "ubuntu": "https://cdimage.ubuntu.com",
+        "debian": "https://doi-janky.infosiftr.net"
+    },
+    "abiNames": {
+        "alpine": {
+            "arm64": "aarch64",
+            "x86_64": "x86_64"
+        },
+        "ubuntu": {
+            "arm64": "arm64",
+            "x86_64": "amd64"
+        },
+        "debian": {
+            "arm64": "arm64v8",
+            "x86_64": "amd64"
+        }
+    },
+    "images": [
+        {
+            "id": "alpine-3.24",
+            "distro": "alpine",
+            "branch": "3.24",
+            "version": "3.24.4",
+            "path": "alpine/v3.24/releases/{abi}/alpine-minirootfs-3.24.4-{abi}.tar.gz"
+        },
+        {
+            "id": "alpine-3.22",
+            "distro": "alpine",
+            "branch": "3.22",
+            "version": "3.22.8",
+            "path": "alpine/v3.22/releases/{abi}/alpine-minirootfs-3.22.8-{abi}.tar.gz"
+        },
+        {
+            "id": "ubuntu-26.04",
+            "distro": "ubuntu",
+            "branch": "26.04",
+            "version": "26.04.1",
+            "path": "ubuntu-base/releases/26.04/release/ubuntu-base-26.04.1-base-{abi}.tar.gz"
+        },
+        {
+            "id": "ubuntu-24.04",
+            "distro": "ubuntu",
+            "branch": "24.04",
+            "version": "24.04.5",
+            "path": "ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-{abi}.tar.gz"
+        },
+        {
+            "id": "ubuntu-22.04",
+            "distro": "ubuntu",
+            "branch": "22.04",
+            "version": "22.04.5",
+            "path": "ubuntu-base/releases/22.04/release/ubuntu-base-22.04.5-base-{abi}.tar.gz"
+        },
+        {
+            "id": "debian-13",
+            "distro": "debian",
+            "branch": "13",
+            "version": "13.8",
+            "versionPath": "job/tianon/job/debuerreotype/job/{abi}/lastSuccessfulBuild/artifact/trixie/rootfs.debian_version",
+            "path": "job/tianon/job/debuerreotype/job/{abi}/lastSuccessfulBuild/artifact/trixie/rootfs.tar.xz"
+        },
+        {
+            "id": "debian-12",
+            "distro": "debian",
+            "branch": "12",
+            "version": "12.15",
+            "versionPath": "job/tianon/job/debuerreotype/job/{abi}/lastSuccessfulBuild/artifact/bookworm/rootfs.debian_version",
+            "path": "job/tianon/job/debuerreotype/job/{abi}/lastSuccessfulBuild/artifact/bookworm/rootfs.tar.xz"
+        }
+    ]
+}
